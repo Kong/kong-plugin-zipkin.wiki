@@ -8,10 +8,10 @@ git checkout --detach
 ## Create version specific rockspec
 
   - Update `version` number
-  - Update `url` to point to eventual github release archive location
-  - Add `dir` field
+  - Update `url` to point to eventual github release archive location. Example `url = "https://github.com/Kong/kong-plugin-zipkin/archive/v0.1.0.zip";`
+  - Add `dir` field. Example: `dir = "kong-plugin-zipkin-0.1.0";`
   - Remove `kong` from dependencies
-  - Rename from scm rockspec to version specific rockspec
+  - Rename from scm rockspec to version specific rockspec (example: `kong-plugin-zipkin-0.1.0-0.rockspec`)
   - Some dependencies should become less fluid.
     Notably we pick an explicit opentracing release
 
@@ -88,7 +88,7 @@ luarocks --tree=/tmp/test-tree pack kong-plugin-zipkin
 Make sure you use the kong api key (in 1password).
 
 ```
-luarocks upload kong-plugin-zipkin-X.Y.Z-0.rockspec
+luarocks upload --api-key=$(cat ~/key) kong-plugin-zipkin-X.Y.Z-0.rockspec
 ```
 
 This will additionally create a `.src.rock` file in your local directory
